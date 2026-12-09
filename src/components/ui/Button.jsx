@@ -1,8 +1,8 @@
 import React from 'react'
 
 /**
- * Reusable Button component for HireAI
- * 
+ * Reusable Button component for HireAI (editorial theme)
+ *
  * @param {'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'ai'} variant - Visual appearance
  * @param {'sm' | 'md' | 'lg'} size - Button size
  * @param {boolean} isLoading - Loading state with spinner
@@ -24,21 +24,21 @@ const Button = React.forwardRef(({
   type = 'button',
   ...props
 }, ref) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 ease-in-out select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none'
+  const baseStyles = 'inline-flex items-center justify-center font-medium transition-colors duration-200 ease-out select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none'
 
   const sizeStyles = {
-    sm: 'px-3 py-1.5 text-xs rounded-lg gap-1.5 font-medium',
-    md: 'px-4 py-2.5 text-sm rounded-xl gap-2 font-medium',
-    lg: 'px-6 py-3.5 text-base rounded-xl gap-2.5 font-semibold',
+    sm: 'px-3 py-1.5 text-xs rounded-md gap-1.5 min-h-[32px]',
+    md: 'px-4 py-2.5 text-sm rounded-md gap-2 min-h-[42px]',
+    lg: 'px-6 py-3.5 text-base rounded-md gap-2.5 min-h-[48px]',
   }
 
   const variantStyles = {
-    primary: 'bg-primary-600 hover:bg-primary-700 active:bg-primary-800 text-white shadow-sm hover:shadow-btn-primary focus-visible:ring-primary-500 active:scale-[0.98]',
-    secondary: 'bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-700 border border-slate-200 shadow-sm focus-visible:ring-slate-400 active:scale-[0.98]',
-    outline: 'bg-transparent hover:bg-primary-50 active:bg-primary-100 text-primary-600 border border-primary-600/80 focus-visible:ring-primary-500 active:scale-[0.98]',
-    ghost: 'bg-transparent hover:bg-slate-100 active:bg-slate-200 text-slate-600 hover:text-slate-900 focus-visible:ring-slate-400 active:scale-[0.98]',
-    danger: 'bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white shadow-sm hover:shadow-rose-500/20 focus-visible:ring-rose-500 active:scale-[0.98]',
-    ai: 'bg-gradient-to-r from-primary-600 via-violet-600 to-cyan-600 hover:from-primary-500 hover:via-violet-500 hover:to-cyan-500 active:from-primary-700 active:to-cyan-700 text-white shadow-md shadow-violet-500/20 hover:shadow-btn-ai focus-visible:ring-violet-500 active:scale-[0.98]',
+    primary: 'bg-ink text-paper hover:bg-accent hover:text-ink',
+    secondary: 'bg-white text-ink border border-ink/15 hover:border-ink/40',
+    outline: 'bg-transparent text-ink border border-ink/30 hover:bg-ink hover:text-paper',
+    ghost: 'bg-transparent text-ink/70 hover:text-ink hover:bg-ink/5',
+    danger: 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:ring-rose-500',
+    ai: 'bg-accent text-ink hover:bg-ink hover:text-paper',
   }
 
   const isDisabled = disabled || isLoading

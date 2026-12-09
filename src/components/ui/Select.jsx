@@ -1,8 +1,8 @@
 import React, { useId } from 'react'
 
 /**
- * Reusable accessible Select dropdown component for HireAI
- * 
+ * Reusable accessible Select dropdown component for HireAI (editorial theme)
+ *
  * @param {string} label - Field label
  * @param {Array<string | { value: string | number, label: string, disabled?: boolean }>} options - Select options
  * @param {string} error - Validation error
@@ -38,14 +38,14 @@ const Select = React.forwardRef(({
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-sm font-medium text-slate-700 mb-1.5"
+          className="block text-sm font-medium text-ink/80 mb-1.5"
         >
           {label}
-          {required && <span className="text-rose-500 ml-1" aria-hidden="true">*</span>}
+          {required && <span className="text-accent ml-1" aria-hidden="true">*</span>}
         </label>
       )}
 
-      <div className="relative rounded-xl shadow-subtle">
+      <div className="relative">
         <select
           ref={ref}
           id={selectId}
@@ -56,11 +56,11 @@ const Select = React.forwardRef(({
           aria-invalid={hasError}
           aria-describedby={hasError ? errorId : helperText ? helperId : undefined}
           className={`
-            w-full appearance-none rounded-xl text-sm transition-all duration-200
-            bg-white text-slate-900
-            border ${hasError ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20' : 'border-slate-200/90 focus:border-indigo-500 focus:ring-indigo-500/20'}
+            w-full appearance-none rounded-md text-sm transition-colors duration-200
+            bg-white text-ink
+            border ${hasError ? 'border-rose-500 focus:border-rose-600 focus:ring-rose-500/20' : 'border-ink/15 hover:border-ink/30 focus:border-ink focus:ring-accent/25'}
             focus:outline-none focus:ring-2
-            disabled:bg-slate-50 disabled:text-slate-400 disabled:border-slate-200 disabled:cursor-not-allowed
+            disabled:bg-ink/5 disabled:text-ink/40 disabled:border-ink/10 disabled:cursor-not-allowed
             pl-4 pr-10 py-2.5 cursor-pointer
             ${className}
           `}
@@ -88,7 +88,7 @@ const Select = React.forwardRef(({
         </select>
 
         {/* Custom chevron indicator */}
-        <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+        <div className="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-ink/40">
           <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
           </svg>
@@ -96,13 +96,13 @@ const Select = React.forwardRef(({
       </div>
 
       {hasError && (
-        <p id={errorId} role="alert" className="mt-1.5 text-xs text-rose-600 font-medium">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs text-rose-700 font-medium">
           {error}
         </p>
       )}
 
       {!hasError && helperText && (
-        <p id={helperId} className="mt-1.5 text-xs text-slate-500">
+        <p id={helperId} className="mt-1.5 text-xs text-ink/60">
           {helperText}
         </p>
       )}
