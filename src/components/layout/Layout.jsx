@@ -8,7 +8,7 @@ import Footer from './Footer'
  */
 const Layout = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 font-sans selection:bg-indigo-500/20 selection:text-indigo-900">
+    <div className="paper-grain min-h-screen flex flex-col bg-paper text-ink font-sans selection:bg-accent/20 selection:text-ink">
       <Navbar />
       <main className="flex-1 w-full">
         {children}
