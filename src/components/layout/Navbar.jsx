@@ -22,6 +22,7 @@ const Navbar = () => {
   const location = useLocation()
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isUserDropdownOpen, setIsUserDropdownOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const dropdownRef = useRef(null)
 
   // Close dropdown on click outside
@@ -51,6 +52,14 @@ const Navbar = () => {
     setIsMobileMenuOpen(false)
     setIsUserDropdownOpen(false)
   }, [location.pathname])
+
+  // Glass surface gets slightly more opaque once the page scrolls
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const handleLogout = () => {
     logout()
@@ -106,10 +115,48 @@ const Navbar = () => {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-200">
+    <header
+      className={`glass-nav sticky top-0 z-50 w-full border-b border-slate-200/80 transition-all duration-200 ${
+        isScrolled ? 'glass-nav--scrolled' : ''
+      }`}
+    >
+      {/* Hidden SVG filter used only by the optional glass refraction */}
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        className="absolute w-0 h-0 overflow-hidden pointer-events-none"
+      >
+        <defs>
+          <filter
+            id="glass-refraction"
+            x="-20%"
+            y="-20%"
+            width="140%"
+            height="140%"
+            colorInterpolationFilters="sRGB"
+          >
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.008 0.016"
+              numOctaves="2"
+              seed="7"
+              result="noise"
+            />
+            <feGaussianBlur in="noise" stdDeviation="1.2" result="softNoise" />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="softNoise"
+              scale="6"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          
+
           {/* Brand Logo */}
           <Link
             to="/"
