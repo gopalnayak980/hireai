@@ -7,82 +7,73 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: {
-          indigo: '#4F46E5',
-          violet: '#7C3AED',
-          cyan: '#06B6D4',
-        },
-        primary: {
-          50: '#EEF2FF',
-          100: '#E0E7FF',
-          200: '#C7D2FE',
-          300: '#A5B4FC',
-          400: '#818CF8',
-          500: '#6366F1',
-          600: '#4F46E5', // Main Indigo
-          700: '#4338CA',
-          800: '#3730A3',
-          900: '#312E81',
-          950: '#1E1B4B',
+        paper: '#FAF8F4',
+        ink: '#14130F',
+        accent: '#FF5A1F',
+
+        /* ---- Site-wide rebrand -------------------------------------------
+           Every existing page uses indigo / violet / cyan / slate classes.
+           Re-mapping those scales here re-themes the whole app at once:
+             indigo -> signal orange (accent)
+             violet -> rust
+             cyan   -> amber
+             slate  -> warm paper & ink neutrals                          */
+        indigo: {
+          50: '#FFF4EE', 100: '#FFE6D8', 200: '#FFCBB0', 300: '#FFA97E',
+          400: '#FF8449', 500: '#FF5A1F', 600: '#D63D0A', 700: '#B03007',
+          800: '#8A2606', 900: '#6E2108', 950: '#3E1104',
         },
         violet: {
-          50: '#F5F3FF',
-          100: '#EDE9FE',
-          200: '#DDD6FE',
-          300: '#C4B5FD',
-          400: '#A78BFA',
-          500: '#8B5CF6',
-          600: '#7C3AED', // Main Violet
-          700: '#6D28D9',
-          800: '#5B21B6',
-          900: '#4C1D95',
+          50: '#FDF2F0', 100: '#FBE0DB', 200: '#F6C0B6', 300: '#EE9686',
+          400: '#E2644E', 500: '#CF4328', 600: '#B03320', 700: '#8F2A1C',
+          800: '#6F2218', 900: '#571E16',
         },
         cyan: {
-          50: '#ECFEFF',
-          100: '#CFFAFE',
-          200: '#A5F3FC',
-          300: '#67E8F9',
-          400: '#22D3EE',
-          500: '#06B6D4', // Main Cyan
-          600: '#0891B2',
-          700: '#0E7490',
+          50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D',
+          400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309',
         },
-        surface: {
-          DEFAULT: '#FFFFFF',
-          muted: '#F8FAFC',
-          subtle: '#F1F5F9',
+        slate: {
+          50: '#FAF8F4', 100: '#F3F0EA', 200: '#E7E3DA', 300: '#D3CEC2',
+          400: '#A39E92', 500: '#78736A', 600: '#5A564E', 700: '#3F3C36',
+          800: '#26241F', 900: '#14130F', 950: '#0C0B08',
         },
-        text: {
-          primary: '#0F172A',
-          secondary: '#475569',
-          muted: '#94A3B8',
+        primary: {
+          50: '#FFF4EE', 100: '#FFE6D8', 200: '#FFCBB0', 300: '#FFA97E',
+          400: '#FF8449', 500: '#FF5A1F', 600: '#D63D0A', 700: '#B03007',
+          800: '#8A2606', 900: '#6E2108', 950: '#3E1104',
         },
-        semantic: {
-          success: '#10B981',
-          warning: '#F59E0B',
-          error: '#EF4444',
-          info: '#3B82F6',
-        }
+        brand: {
+          indigo: '#FF5A1F',
+          violet: '#CF4328',
+          cyan: '#F59E0B',
+        },
+        surface: { DEFAULT: '#FFFFFF', muted: '#FAF8F4', subtle: '#F3F0EA' },
+        text: { primary: '#14130F', secondary: '#5A564E', muted: '#A39E92' },
+        semantic: { success: '#10B981', warning: '#F59E0B', error: '#EF4444', info: '#3B82F6' },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
-        heading: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        sans: ['"DM Sans"', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        display: ['"Fraunces"', '"Instrument Serif"', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        heading: ['"Fraunces"', 'Georgia', 'serif'],
       },
       boxShadow: {
-        'subtle': '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.05)',
-        'card': '0 2px 8px -2px rgba(15, 23, 42, 0.05), 0 1px 4px -1px rgba(15, 23, 42, 0.03)',
-        'card-hover': '0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.03)',
-        'ai-glow': '0 0 25px -4px rgba(99, 102, 241, 0.25), 0 0 12px -2px rgba(124, 58, 237, 0.2)',
-        'btn-primary': '0 4px 14px 0 rgba(79, 70, 229, 0.25)',
-        'btn-ai': '0 4px 16px 0 rgba(124, 58, 237, 0.3)',
+        subtle: '0 1px 0 0 rgba(20, 19, 15, 0.04)',
+        card: '0 1px 0 0 rgba(20, 19, 15, 0.03)',
+        'card-hover': '0 18px 40px -24px rgba(20, 19, 15, 0.35)',
+        'ai-glow': '0 0 0 1px rgba(255, 90, 31, 0.25), 0 12px 30px -18px rgba(255, 90, 31, 0.45)',
+        'btn-primary': '0 10px 24px -14px rgba(255, 90, 31, 0.6)',
+        'btn-ai': '0 10px 24px -14px rgba(255, 90, 31, 0.6)',
       },
       borderRadius: {
-        'xl': '12px',
-        '2xl': '16px',
+        lg: '6px',
+        xl: '8px',
+        '2xl': '12px',
       },
       animation: {
-        'shimmer': 'shimmer 2s infinite linear',
+        shimmer: 'shimmer 2s infinite linear',
         'pulse-subtle': 'pulseSubtle 2.5s infinite ease-in-out',
+        fadeUp: 'fadeUp .7s ease-out both',
       },
       keyframes: {
         shimmer: {
@@ -93,7 +84,11 @@ export default {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.6' },
         },
-      }
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
     },
   },
   plugins: [],
